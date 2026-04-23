@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}{{ '编辑日程' if item else '新增日程' }} - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">{{ '编辑日程条目' if item else '新增日程条目' }}</h1>
+    <form method="post" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="col-md-3">
+        <label class="form-label">会期第几天（Day）*</label>
+        <input type="number" min="1" class="form-control" name="day_index" value="{{ item.day_index if item else '' }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">日期</label>
+        <input type="date" class="form-control" name="date" value="{{ item.date.strftime('%Y-%m-%d') if item and item.date else '' }}">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">开始时间</label>
+        <input type="time" class="form-control" name="start_time" value="{{ item.start_time.strftime('%H:%M') if item and item.start_time else '' }}">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">结束时间</label>
+        <input type="time" class="form-control" name="end_time" value="{{ item.end_time.strftime('%H:%M') if item and item.end_time else '' }}">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">时间段标签 *</label>
+        <input class="form-control" name="period_label" placeholder="例如：09:00-10:30 / 午休 / 晚间" value="{{ item.period_label if item else '' }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">类型</label>
+        <input class="form-control" name="session_type" placeholder="口头汇报/茶歇/参访等" value="{{ item.session_type if item and item.session_type else '' }}">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">排序权重 *</label>
+        <input type="number" class="form-control" name="sort_order" value="{{ item.sort_order if item else 100 }}" required>
+      </div>
+
+      <div class="col-md-8">
+        <label class="form-label">日程内容 *</label>
+        <textarea class="form-control" name="session_title" rows="5" required>{{ item.session_title if item else '' }}</textarea>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">地点</label>
+        <input class="form-control mb-3" name="location" value="{{ item.location if item and item.location else '' }}">
+        <label class="form-label">前台可见</label>
+        {% set visible = item.is_visible if item else True %}
+        <select class="form-select" name="is_visible">
+          <option value="yes" {{ 'selected' if visible else '' }}>是</option>
+          <option value="no" {{ 'selected' if not visible else '' }}>否</option>
+        </select>
+      </div>
+
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.schedules') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}组织机构 - 海洋论坛官网{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-topics mb-4">
+  <div class="page-hero-content">
+    <p class="hero-eyebrow">Organizers & Support</p>
+    <h1 class="hero-title">组织机构</h1>
+    <p class="hero-subtitle">论坛主办、承办、支持与会务组织单位。</p>
+  </div>
+</section>
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    {% if items %}
+      <div class="organizer-page-grid">
+        {% for item in items %}
+          <article class="organizer-page-card">
+            <div class="organizer-page-header">
+              {% if item.logo_url %}
+                <div class="organizer-page-logo">
+                  <img src="{{ item.logo_url }}" alt="{{ item.unit_name }} Logo" loading="lazy">
+                </div>
+              {% else %}
+                <div class="organizer-page-mark">{{ item.short_name or item.unit_name[:4] }}</div>
+              {% endif %}
+              <div>
+                <h2 class="h6 mb-1">{{ item.unit_name }}</h2>
+                <div class="small text-muted">{{ item.unit_role }}</div>
+              </div>
+            </div>
+            {% if item.description %}
+              <p class="small mb-2 mt-2">{{ item.description }}</p>
+            {% endif %}
+            {% if item.website_url %}
+              <a class="small organizer-link" href="{{ item.website_url }}" target="_blank" rel="noopener">访问单位网站</a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">暂无组织机构信息。</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

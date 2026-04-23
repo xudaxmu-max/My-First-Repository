@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}修改投稿信息 - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">修改投稿信息（ID: {{ item.id }}）</h1>
+    <form method="post" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-6"><label class="form-label">作者姓名 *</label><input class="form-control" name="author_name" value="{{ item.author_name }}" required></div>
+      <div class="col-md-6"><label class="form-label">所在单位 *</label><input class="form-control" name="organization" value="{{ item.organization }}" required></div>
+      <div class="col-md-6"><label class="form-label">联系方式 *</label><input class="form-control" name="phone" value="{{ item.phone }}" required></div>
+      <div class="col-md-6"><label class="form-label">邮箱 *</label><input type="email" class="form-control" name="email" value="{{ item.email }}" required></div>
+      <div class="col-12"><label class="form-label">报告题目 *</label><input class="form-control" name="title" value="{{ item.title }}" required></div>
+      <div class="col-md-6"><label class="form-label">研究方向 *</label><input class="form-control" name="research_direction" value="{{ item.research_direction }}" required></div>
+      <div class="col-md-6"><label class="form-label">议题归属</label><input class="form-control" name="topic_track" value="{{ item.topic_track or '' }}"></div>
+      <div class="col-12"><label class="form-label">摘要内容 *</label><textarea class="form-control" rows="8" name="abstract" required>{{ item.abstract }}</textarea></div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存修改</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.submissions') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environment
+.venv/
+venv/
+
+# Runtime files
+instance/*.db
+instance/*.sqlite
+instance/*.sqlite3
+*.log
+
+# Upload files (保留目录结构)
+uploads/submissions/*
+!uploads/submissions/.gitkeep
+app/static/uploads/media/*
+!app/static/uploads/media/.gitkeep
+
+# OS
+.DS_Store

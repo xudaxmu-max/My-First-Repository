@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}论坛介绍 - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4 p-md-5">
+    <h1 class="h3 mb-4">论坛介绍</h1>
+
+    {% if campus_photos %}
+      <section class="mb-4">
+        <h2 class="h5 mb-3">会场与校园环境</h2>
+        <div class="row g-3">
+          {% for photo_url in campus_photos[:3] %}
+            <div class="col-md-4">
+              <div class="about-photo-tile">
+                <img src="{{ photo_url }}" alt="论坛会场与校园环境图 {{ loop.index }}" loading="lazy">
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <h2 class="h5">论坛定位</h2>
+    <p>本论坛致力于打造海洋领域全国重点实验室研究生学术品牌活动，构建跨单位、跨学科的高质量交流与人才展示平台，推动创新成果分享与协同合作。</p>
+
+    <h2 class="h5">论坛主题</h2>
+    <p>“智汇万象，行敬自然”</p>
+
+    <h2 class="h5">主要议题</h2>
+    <ul>
+      <li>海洋生物地球化学循环与地质过程</li>
+      <li>生态系统功能、生物响应与环境效应</li>
+      <li>海洋动力过程及海洋生态耦合模拟</li>
+      <li>陆海统筹智慧监测与环境治理</li>
+      <li>科技创新、资源利用与可持续发展</li>
+    </ul>
+
+    <h2 class="h5">活动形式</h2>
+    <p>口头汇报、海报展示、特邀报告、圆桌讨论、破冰交流、参访等。</p>
+
+    <h2 class="h5">会务信息</h2>
+    <p class="mb-1">时间：2026年7月13日-19日</p>
+    <p class="mb-1">地点：厦门大学翔安校区（主会场）</p>
+    <p class="mb-0">规模：约90人（研究生、教师代表、组委会成员）</p>
+  </div>
+</div>
+{% endblock %}

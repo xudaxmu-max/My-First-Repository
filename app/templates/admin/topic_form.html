@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}{{ '编辑议题专题' if item else '新增议题专题' }} - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">{{ '编辑议题专题' if item else '新增议题专题' }}</h1>
+    <form method="post" enctype="multipart/form-data" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-8">
+        <label class="form-label">议题名称 *</label>
+        <input class="form-control" name="title" value="{{ item.title if item else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">排序权重 *</label>
+        <input type="number" class="form-control" name="sort_order" value="{{ item.sort_order if item else 100 }}" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label">副标题</label>
+        <input class="form-control" name="subtitle" value="{{ item.subtitle if item and item.subtitle else '' }}">
+      </div>
+      <div class="col-12">
+        <label class="form-label">封面图上传（可选）</label>
+        <input type="file" class="form-control" name="cover_image_file" accept=".jpg,.jpeg,.png,.webp">
+        <div class="form-text">系统会自动生成 WebP 主图与缩略图，无需手动填写链接。</div>
+      </div>
+      {% if item and item.cover_image_url %}
+        <div class="col-12">
+          <div class="small text-muted mb-2">当前封面图</div>
+          <div class="admin-image-preview mb-2">
+            <img src="{{ item.cover_image_url }}" alt="当前封面图">
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="yes" name="remove_cover_image" id="remove_cover_image">
+            <label class="form-check-label" for="remove_cover_image">清空当前封面图（保存后生效）</label>
+          </div>
+        </div>
+      {% endif %}
+      <div class="col-12">
+        <label class="form-label">议题说明 *</label>
+        <textarea class="form-control" rows="6" name="description" required>{{ item.description if item else '' }}</textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">前台可见</label>
+        {% set visible = item.is_visible if item else True %}
+        <select class="form-select" name="is_visible">
+          <option value="yes" {{ 'selected' if visible else '' }}>是</option>
+          <option value="no" {{ 'selected' if not visible else '' }}>否</option>
+        </select>
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.topics') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

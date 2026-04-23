@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}重要日期 - 海洋论坛官网{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-dates mb-4">
+  <div class="page-hero-content">
+    <p class="hero-eyebrow">Important Milestones</p>
+    <h1 class="hero-title">重要日期</h1>
+    <p class="hero-subtitle">聚焦征稿、录用、报名与会期关键节点，建议提前规划材料提交与行程安排。</p>
+  </div>
+</section>
+
+<section class="card shadow-sm">
+  <div class="card-body p-4 p-md-5">
+    {% if items %}
+      <div class="timeline-modern">
+        {% for item in items %}
+          <article class="timeline-modern-item {% if item.is_highlight %}timeline-modern-item-highlight{% endif %}">
+            <div class="timeline-modern-dot"></div>
+            <div class="timeline-modern-date">{{ item.important_date.strftime('%Y-%m-%d') }}</div>
+            <div class="timeline-modern-body">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h2 class="h6 mb-0">{{ item.title }}</h2>
+                {% if item.phase %}<span class="badge text-bg-light border">{{ item.phase }}</span>{% endif %}
+                {% if item.is_highlight %}<span class="badge text-bg-warning">重点节点</span>{% endif %}
+              </div>
+              {% if item.description %}<p class="mb-0 text-muted">{{ item.description }}</p>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <p class="small text-muted mt-3 mb-0">说明：若时间安排有调整，请以最新公告页面为准。</p>
+    {% else %}
+      <p class="text-muted mb-0">暂无重要日期信息。</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

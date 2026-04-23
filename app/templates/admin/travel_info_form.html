@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}{{ '编辑交通住宿信息' if item else '新增交通住宿信息' }} - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">{{ '编辑交通住宿信息' if item else '新增交通住宿信息' }}</h1>
+    <form method="post" enctype="multipart/form-data" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-7">
+        <label class="form-label">标题 *</label>
+        <input class="form-control" name="title" value="{{ item.title if item else '' }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">分类 *</label>
+        {% set category = item.category if item else '交通' %}
+        <select class="form-select" name="category" required>
+          <option value="交通" {{ 'selected' if category == '交通' else '' }}>交通</option>
+          <option value="住宿" {{ 'selected' if category == '住宿' else '' }}>住宿</option>
+          <option value="餐饮" {{ 'selected' if category == '餐饮' else '' }}>餐饮</option>
+          <option value="提示" {{ 'selected' if category == '提示' else '' }}>提示</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">排序 *</label>
+        <input type="number" class="form-control" name="sort_order" value="{{ item.sort_order if item else 100 }}" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label">配图上传（可选）</label>
+        <input type="file" class="form-control" name="image_file" accept=".jpg,.jpeg,.png,.webp">
+        <div class="form-text">系统会自动生成 WebP 主图与缩略图，无需手动填写链接。</div>
+      </div>
+      {% if item and item.image_url %}
+        <div class="col-12">
+          <div class="small text-muted mb-2">当前配图</div>
+          <div class="admin-image-preview mb-2">
+            <img src="{{ item.image_url }}" alt="当前配图">
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="yes" name="remove_image" id="remove_image">
+            <label class="form-check-label" for="remove_image">清空当前配图（保存后生效）</label>
+          </div>
+        </div>
+      {% endif %}
+      <div class="col-md-4">
+        <label class="form-label">前台可见</label>
+        {% set visible = item.is_visible if item else True %}
+        <select class="form-select" name="is_visible">
+          <option value="yes" {{ 'selected' if visible else '' }}>是</option>
+          <option value="no" {{ 'selected' if not visible else '' }}>否</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label">详细内容 *</label>
+        <textarea class="form-control" rows="8" name="content" required>{{ item.content if item else '' }}</textarea>
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.travel_infos') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

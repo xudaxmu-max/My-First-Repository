@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}在线报名 - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4 p-md-5">
+    <h1 class="h4 mb-4">在线报名</h1>
+    <form method="post" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="col-md-6">
+        <label class="form-label">姓名 *</label>
+        <input class="form-control" name="name" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">性别 *</label>
+        <select class="form-select" name="gender" required>
+          <option value="">请选择</option>
+          <option>男</option>
+          <option>女</option>
+          <option>其他</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">学校/单位 *</label>
+        <input class="form-control" name="organization" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">身份 *</label>
+        <select class="form-select" name="identity" required>
+          <option value="">请选择</option>
+          <option>硕士</option>
+          <option>博士</option>
+          <option>教师</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">联系方式 *</label>
+        <input class="form-control" name="phone" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">邮箱 *</label>
+        <input type="email" class="form-control" name="email" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">是否作报告 *</label>
+        <select class="form-select" name="is_speaker" required>
+          <option value="">请选择</option>
+          <option>是</option>
+          <option>否</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">是否投稿 *</label>
+        <select class="form-select" name="is_submitter" required>
+          <option value="">请选择</option>
+          <option>是</option>
+          <option>否</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label">备注信息</label>
+        <textarea class="form-control" rows="3" name="remark" placeholder="如有特殊需求，请在此说明"></textarea>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">提交报名</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

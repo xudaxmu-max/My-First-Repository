@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}投稿管理 - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">投稿管理</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-success btn-sm" href="{{ url_for('admin.export_submissions', keyword=keyword) }}">导出Excel</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin.dashboard') }}">返回后台首页</a>
+  </div>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-sm-8 col-md-6">
+    <input class="form-control" name="keyword" value="{{ keyword }}" placeholder="按作者/题目/单位搜索">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary">搜索</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-striped table-bordered align-middle">
+    <thead>
+      <tr>
+        <th>ID</th><th>作者</th><th>题目</th><th>单位</th><th>研究方向</th><th>附件</th><th>提交时间</th><th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.author_name }}</td>
+          <td>{{ item.title }}</td>
+          <td>{{ item.organization }}</td>
+          <td>{{ item.research_direction }}</td>
+          <td>
+            {% for file in item.files %}
+              <a class="btn btn-sm btn-outline-success mb-1" href="{{ url_for('admin.download_submission_file', file_id=file.id) }}">下载 {{ file.original_name }}</a>
+            {% else %}
+              <span class="text-muted">无</span>
+            {% endfor %}
+          </td>
+          <td>{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>
+            <div class="d-flex gap-1">
+              <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.edit_submission', submission_id=item.id) }}">修改</a>
+              <form method="post" action="{{ url_for('admin.delete_submission', submission_id=item.id) }}" onsubmit="return confirm('确认删除该投稿记录吗？');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger">删除</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8" class="text-center text-muted">暂无数据</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

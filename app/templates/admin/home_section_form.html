@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}编辑首页模块 - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">编辑首页模块配置：{{ item.section_key }}</h1>
+    <form method="post" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-6">
+        <label class="form-label">模块名称 *</label>
+        <input class="form-control" name="display_name" value="{{ item.display_name }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">是否启用</label>
+        <select class="form-select" name="is_enabled">
+          <option value="yes" {{ 'selected' if item.is_enabled else '' }}>是</option>
+          <option value="no" {{ 'selected' if not item.is_enabled else '' }}>否</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">排序 *</label>
+        <input type="number" class="form-control" name="sort_order" value="{{ item.sort_order }}" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label">首页标题覆盖</label>
+        <input class="form-control" name="title_override" value="{{ item.title_override if item.title_override else '' }}" placeholder="留空则使用系统默认">
+      </div>
+      <div class="col-12">
+        <label class="form-label">首页副标题覆盖</label>
+        <textarea class="form-control" rows="4" name="subtitle_override" placeholder="留空则使用系统默认">{{ item.subtitle_override if item.subtitle_override else '' }}</textarea>
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.home_sections') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

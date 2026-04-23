@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ '编辑FAQ' if item else '新增FAQ' }} - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">{{ '编辑 FAQ' if item else '新增 FAQ' }}</h1>
+    <form method="post" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-8">
+        <label class="form-label">问题 *</label>
+        <input class="form-control" name="question" value="{{ item.question if item else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">排序权重 *</label>
+        <input type="number" class="form-control" name="sort_order" value="{{ item.sort_order if item else 100 }}" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">分类</label>
+        <input class="form-control" name="category" value="{{ item.category if item and item.category else '' }}" placeholder="报名/投稿/交通/住宿等">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">前台可见</label>
+        {% set visible = item.is_visible if item else True %}
+        <select class="form-select" name="is_visible">
+          <option value="yes" {{ 'selected' if visible else '' }}>是</option>
+          <option value="no" {{ 'selected' if not visible else '' }}>否</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label">答案 *</label>
+        <textarea class="form-control" rows="8" name="answer" required>{{ item.answer if item else '' }}</textarea>
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.faqs') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

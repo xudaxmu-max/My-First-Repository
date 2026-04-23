@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}{{ '编辑公告' if item else '发布公告' }} - 海洋论坛官网{% endblock %}
+{% block styles %}
+  <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
+{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">{{ '编辑公告' if item else '发布新公告' }}</h1>
+    <form method="post" class="row g-3" id="announcementForm">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-12">
+        <label class="form-label">公告标题 *</label>
+        <input class="form-control" name="title" value="{{ item.title if item else '' }}" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label">摘要</label>
+        <input class="form-control" name="summary" value="{{ item.summary if item and item.summary else '' }}">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">状态 *</label>
+        <select class="form-select" name="status" required>
+          {% set status = item.status if item else 'draft' %}
+          <option value="draft" {{ 'selected' if status == 'draft' else '' }}>draft（草稿）</option>
+          <option value="published" {{ 'selected' if status == 'published' else '' }}>published（已发布）</option>
+          <option value="archived" {{ 'selected' if status == 'archived' else '' }}>archived（归档）</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">是否置顶</label>
+        <select class="form-select" name="is_top">
+          {% set is_top = item.is_top if item else False %}
+          <option value="no" {{ 'selected' if not is_top else '' }}>否</option>
+          <option value="yes" {{ 'selected' if is_top else '' }}>是</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label">正文内容 *</label>
+        <div id="editor" class="bg-white rounded">{{ item.content|safe if item else '' }}</div>
+        <input type="hidden" name="content" id="contentInput">
+        <div class="form-text">支持标题、粗体、列表、引用、链接等格式。</div>
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.manage_announcements') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+  <script>
+    const quill = new Quill('#editor', {
+      theme: 'snow',
+      placeholder: '请输入公告正文...',
+      modules: {
+        toolbar: [
+          [{ header: [1, 2, 3, false] }],
+          ['bold', 'italic', 'underline', 'strike'],
+          [{ list: 'ordered' }, { list: 'bullet' }],
+          ['blockquote', 'link'],
+          ['clean']
+        ]
+      }
+    });
+
+    const form = document.getElementById('announcementForm');
+    const contentInput = document.getElementById('contentInput');
+    form.addEventListener('submit', function (event) {
+      const html = quill.root.innerHTML.trim();
+      const plain = quill.getText().trim();
+      if (!plain) {
+        event.preventDefault();
+        alert('请填写公告正文。');
+        return;
+      }
+      contentInput.value = html;
+    });
+  </script>
+{% endblock %}

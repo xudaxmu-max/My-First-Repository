@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ announcement.title }} - 通知公告{% endblock %}
+{% block content %}
+<article class="card shadow-sm">
+  <div class="card-body p-4 p-md-5">
+    <h1 class="h3 mb-3">{{ announcement.title }}</h1>
+    <div class="text-muted small mb-4">发布时间：{{ (announcement.publish_at or announcement.created_at).strftime('%Y-%m-%d %H:%M') }}</div>
+    <div class="rich-content">{{ announcement.content|safe }}</div>
+    <a class="btn btn-outline-primary mt-4" href="{{ url_for('public.announcements') }}">返回公告列表</a>
+  </div>
+</article>
+{% endblock %}

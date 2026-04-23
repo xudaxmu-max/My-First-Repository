@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}首届海洋领域全国重点实验室研究生学术论坛{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    window.tailwind = {
+      config: {
+        corePlugins: { preflight: false },
+        theme: { extend: {} }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ocean-nav forum-navbar" id="mainNavbar">
+      <div class="container">
+        <a class="navbar-brand fw-bold forum-brand" href="{{ url_for('public.home') }}">
+          <span class="forum-brand-icon">🌊</span>
+          <span class="forum-brand-text">
+            首届海洋论坛
+            <small>Ocean Key Lab Graduate Forum · 2026</small>
+          </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.home' %}active{% endif %}" href="{{ url_for('public.home') }}">首页</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.about' %}active{% endif %}" href="{{ url_for('public.about') }}">论坛介绍</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.organizers' %}active{% endif %}" href="{{ url_for('public.organizers') }}">组织机构</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint in ['public.announcements', 'public.announcement_detail'] %}active{% endif %}" href="{{ url_for('public.announcements') }}">通知公告</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.important_dates' %}active{% endif %}" href="{{ url_for('public.important_dates') }}">重要日期</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.topics' %}active{% endif %}" href="{{ url_for('public.topics') }}">议题专题</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.schedule' %}active{% endif %}" href="{{ url_for('public.schedule') }}">日程安排</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.travel_stay' %}active{% endif %}" href="{{ url_for('public.travel_stay') }}">交通住宿</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.faq' %}active{% endif %}" href="{{ url_for('public.faq') }}">常见问题</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.register' %}active{% endif %}" href="{{ url_for('public.register') }}">在线报名</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.submit' %}active{% endif %}" href="{{ url_for('public.submit') }}">投稿上传</a></li>
+            <li class="nav-item"><a class="nav-link {% if request.endpoint == 'public.contact' %}active{% endif %}" href="{{ url_for('public.contact') }}">联系我们</a></li>
+            {% if g.current_user %}
+              <li class="nav-item nav-user-name"><span class="nav-link text-info">你好，{{ g.current_user.full_name }}</span></li>
+              <li class="nav-item">
+                <form method="post" action="{{ url_for('public.logout') }}" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="btn btn-sm btn-outline-light nav-logout-btn" type="submit">退出</button>
+                </form>
+              </li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link text-warning" href="{{ url_for('public.auth_page', tab='login', role='user') }}">登录/注册</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4">
+    <div class="container">
+      {% include '_messages.html' %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer py-4 mt-4">
+    <div class="container text-center small">
+      <div>首届海洋领域全国重点实验室研究生学术论坛</div>
+      <div>2026年7月13日-19日 · 厦门大学翔安校区</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const nav = document.getElementById('mainNavbar');
+      if (!nav) return;
+      function updateState() {
+        if (window.scrollY > 40) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+      }
+      updateState();
+      window.addEventListener('scroll', updateState, { passive: true });
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}日程安排 - 海洋论坛官网{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-schedule mb-4 {% if schedule_bg_visual.exists %}page-hero-schedule-with-image{% endif %}"
+  {% if schedule_bg_visual.exists %}
+    style="background-image: linear-gradient(120deg, rgba(10, 45, 74, 0.78), rgba(29, 95, 137, 0.62)), url('{{ schedule_bg_visual.webp_url }}');"
+  {% endif %}
+>
+  <div class="page-hero-content">
+    <p class="hero-eyebrow">Schedule Matrix</p>
+    <h1 class="hero-title">日程安排</h1>
+    <p class="hero-subtitle">覆盖 Day1-Day7 核心活动，最终执行以会务组最新通知为准。</p>
+  </div>
+</section>
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <p class="text-muted">以下日程根据组委会当前版本整理，最终安排以最新公告为准。</p>
+
+    {% if day_numbers %}
+      <div class="schedule-day-grid">
+        {% for day in day_numbers %}
+          <section class="schedule-day-card">
+            <header class="schedule-day-header">
+              <h2 class="h6 mb-1">Day {{ day }}</h2>
+              <p class="small text-muted mb-0">会期安排时间轴</p>
+            </header>
+            <div class="schedule-timeline">
+              {% set ns = namespace(has_items=false) %}
+              {% for period_label, day_map in grouped_by_period.items() %}
+                {% for item in day_map.get(day, []) %}
+                  {% set ns.has_items = true %}
+                  <article class="schedule-timeline-item">
+                    <div class="schedule-timeline-dot" aria-hidden="true"></div>
+                    <div class="schedule-timeline-content">
+                      <div class="schedule-timeline-meta">{{ period_label }}</div>
+                      <div class="schedule-timeline-title">{{ item.session_title }}</div>
+                    </div>
+                  </article>
+                {% endfor %}
+              {% endfor %}
+              {% if not ns.has_items %}
+                <p class="text-muted mb-0 small">该天暂无公开日程。</p>
+              {% endif %}
+            </div>
+          </section>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">暂无日程数据。</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}{{ '编辑组织机构' if item else '新增组织机构' }} - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">{{ '编辑组织机构' if item else '新增组织机构' }}</h1>
+    <form method="post" enctype="multipart/form-data" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-8">
+        <label class="form-label">单位名称 *</label>
+        <input class="form-control" name="unit_name" value="{{ item.unit_name if item else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">排序权重 *</label>
+        <input type="number" class="form-control" name="sort_order" value="{{ item.sort_order if item else 100 }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">单位简称</label>
+        <input class="form-control" name="short_name" value="{{ item.short_name if item and item.short_name else '' }}" placeholder="例如 MEL">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">单位角色 *</label>
+        {% set role = item.unit_role if item else '支持单位' %}
+        <select class="form-select" name="unit_role">
+          <option value="主办单位" {{ 'selected' if role == '主办单位' else '' }}>主办单位</option>
+          <option value="承办单位" {{ 'selected' if role == '承办单位' else '' }}>承办单位</option>
+          <option value="支持单位" {{ 'selected' if role == '支持单位' else '' }}>支持单位</option>
+          <option value="协办单位" {{ 'selected' if role == '协办单位' else '' }}>协办单位</option>
+          <option value="会务组织" {{ 'selected' if role == '会务组织' else '' }}>会务组织</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">前台可见</label>
+        {% set visible = item.is_visible if item else True %}
+        <select class="form-select" name="is_visible">
+          <option value="yes" {{ 'selected' if visible else '' }}>是</option>
+          <option value="no" {{ 'selected' if not visible else '' }}>否</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label class="form-label">官网链接（可选）</label>
+        <input class="form-control" name="website_url" value="{{ item.website_url if item and item.website_url else '' }}" placeholder="https://">
+      </div>
+      <div class="col-12">
+        <label class="form-label">单位说明（可选）</label>
+        <textarea class="form-control" rows="3" name="description" placeholder="例如：论坛主办单位">{{ item.description if item and item.description else '' }}</textarea>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Logo 上传（可选）</label>
+        <input type="file" class="form-control" name="logo_file" accept=".jpg,.jpeg,.png,.webp">
+        <div class="form-text">系统会自动生成 WebP 主图与缩略图，无需手动填写链接。</div>
+      </div>
+      {% if item and item.logo_url %}
+        <div class="col-12">
+          <div class="small text-muted mb-2">当前 Logo</div>
+          <div class="admin-image-preview mb-2">
+            <img src="{{ item.logo_url }}" alt="当前 Logo">
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="yes" name="remove_logo" id="remove_logo">
+            <label class="form-check-label" for="remove_logo">清空当前 Logo（保存后生效）</label>
+          </div>
+        </div>
+      {% endif %}
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.organizers') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

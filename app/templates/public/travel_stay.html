@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}交通与住宿 - 海洋论坛官网{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-travel mb-4">
+  <div class="page-hero-content">
+    <p class="hero-eyebrow">Travel & Stay</p>
+    <h1 class="hero-title">交通与住宿</h1>
+    <p class="hero-subtitle">覆盖到达路线、住宿建议与会务提示，帮助参会人员高效完成行程规划。</p>
+  </div>
+</section>
+
+<section class="card shadow-sm mb-4">
+  <div class="card-body p-4">
+    {% if travel_map_visual.exists %}
+      <div class="travel-map-figure">
+        <img src="{{ travel_map_visual.webp_url }}" alt="会场与交通示意图" loading="lazy">
+      </div>
+    {% else %}
+      <div class="travel-map-placeholder">
+        <div class="travel-map-title">会场示意（占位）</div>
+        <p class="mb-0 text-muted">建议后续替换为“厦门高崎机场/厦门北站 → 厦门大学翔安校区”路线示意图。</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card shadow-sm">
+  <div class="card-body p-4 p-md-5">
+    {% if grouped %}
+      {% for category, items in grouped.items() %}
+        <section class="mb-4">
+          <h2 class="h6 mb-2 travel-category-title">{{ category }}</h2>
+          <div class="row g-3">
+            {% for item in items %}
+              <div class="col-md-6">
+                <article class="travel-feature h-100">
+                  {% if item.image_url %}
+                    <div class="travel-feature-media">
+                      <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
+                    </div>
+                  {% endif %}
+                  <div class="travel-feature-body">
+                    <h3 class="h6 mb-1">{{ item.title }}</h3>
+                    <div class="content-preline mb-0">{{ item.content }}</div>
+                  </div>
+                </article>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted mb-0">暂无交通与住宿信息。</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

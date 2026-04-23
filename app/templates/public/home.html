@@ -1,0 +1,299 @@
+{% extends 'base.html' %}
+{% block title %}首页 - 海洋论坛官网{% endblock %}
+{% block content %}
+<section
+  class="hero hero-overlay p-4 p-md-5 rounded-4 mb-4 {% if hero_visual.exists %}hero-with-image{% endif %}"
+  {% if hero_visual.exists %}
+    style="background-image: url('{{ hero_visual.webp_url }}');"
+  {% endif %}
+>
+  <div id="heroParticles" class="hero-particles" aria-hidden="true"></div>
+  <div class="hero-bg-circles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="hero-content-wrap">
+    <div class="hero-label">National Key Laboratory · Graduate Academic Forum</div>
+    <p class="hero-title-en">The 1st Graduate Academic Forum of National Key Laboratories in Ocean Science</p>
+    <h1 class="hero-main-title">首届海洋领域全国重点实验室研究生学术论坛</h1>
+    <p class="hero-subtitle-cn">主题：智汇万象，行敬自然</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="icon">📅</span><span>2026年7月13日—19日</span></div>
+      <div class="hero-meta-divider"></div>
+      <div class="hero-meta-item"><span class="icon">📍</span><span>厦门大学翔安校区</span></div>
+      <div class="hero-meta-divider"></div>
+      <div class="hero-meta-item"><span class="icon">👥</span><span>约90人参会</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary hero-btn" href="{{ url_for('public.register') }}">立即报名</a>
+      <a class="btn btn-outline-light hero-btn" href="{{ url_for('public.submit') }}">摘要投稿</a>
+      <a class="btn btn-outline-light hero-btn" href="{{ url_for('public.schedule') }}">查看日程</a>
+    </div>
+    <p class="hero-theme-note">主办单位：海洋生物地球化学全国重点实验室（MEL）· 厦门大学</p>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#07192e"/>
+    </svg>
+  </div>
+</section>
+
+{% for section in home_sections %}
+  {% if section.is_enabled %}
+    {% if section.section_key == 'latest_announcements' %}
+      <section class="card shadow-sm mb-4 section-reveal">
+        <div class="card-body">
+          <h2 class="h5 mb-1">{{ section.title_override or '最新公告' }}</h2>
+          <p class="text-muted small mb-3">{{ section.subtitle_override or '第一时间掌握会务动态与通知更新' }}</p>
+          {% if latest_announcements %}
+            <div class="notice-grid-home">
+              {% for item in latest_announcements %}
+                {% set cover_url = news_cover_urls[loop.index0] if news_cover_urls and loop.index0 < news_cover_urls|length else '' %}
+                {% set tag_class = 'tag-news' %}
+                {% if item.is_top %}
+                  {% set tag_class = 'tag-important' %}
+                {% elif '通知' in item.title or '会务' in item.title %}
+                  {% set tag_class = 'tag-notice' %}
+                {% endif %}
+                <a class="notice-card-home" href="{{ url_for('public.announcement_detail', announcement_id=item.id) }}">
+                  {% if cover_url %}
+                    <div class="notice-card-home-media">
+                      <img src="{{ cover_url }}" alt="{{ item.title }}" loading="lazy">
+                    </div>
+                  {% endif %}
+                  <div class="notice-card-home-body">
+                    <div class="notice-tag {{ tag_class }}">{{ '重要通知' if item.is_top else '通知' }}</div>
+                    <div class="notice-card-home-title">{{ item.title }}</div>
+                    {% set plain_text = item.content|striptags %}
+                    <div class="notice-card-home-excerpt">{{ item.summary or plain_text[:68] ~ ('...' if plain_text|length > 68 else '') }}</div>
+                    <div class="notice-card-home-meta">
+                      <span>{{ (item.publish_at or item.created_at).strftime('%Y-%m-%d') }}</span>
+                      <span class="arrow">→</span>
+                    </div>
+                  </div>
+                </a>
+              {% endfor %}
+            </div>
+            <a class="btn btn-sm btn-outline-primary mt-3" href="{{ url_for('public.announcements') }}">查看全部公告</a>
+          {% else %}
+            <p class="text-muted mb-0">暂无已发布公告。</p>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if section.section_key == 'schedule_preview' %}
+      <section class="card shadow-sm mb-4 section-reveal">
+        <div class="card-body">
+          <h2 class="h5 mb-1">{{ section.title_override or '日程预览' }}</h2>
+          <p class="text-muted small mb-3">{{ section.subtitle_override or '按会期快速查看重点活动安排' }}</p>
+          {% if preview_schedule %}
+            {% set day_groups = preview_schedule|groupby('day_index') %}
+            <div class="program-tabs-home" role="tablist" aria-label="日程预览切换">
+              {% for day_group in day_groups %}
+                <button
+                  type="button"
+                  class="program-tab-btn-home {% if loop.first %}active{% endif %}"
+                  data-program-tab="{{ day_group.grouper }}"
+                >
+                  Day {{ day_group.grouper }}
+                </button>
+              {% endfor %}
+            </div>
+            {% for day_group in day_groups %}
+              <div class="program-panel-home {% if loop.first %}active{% endif %}" data-program-panel="{{ day_group.grouper }}">
+                <header class="program-day-header-home">
+                  <h3>Day {{ day_group.grouper }}</h3>
+                  <p>会期重点议程（预览）</p>
+                </header>
+                <div class="program-table-home">
+                  {% for item in day_group.list %}
+                    <article class="program-row-home">
+                      <div class="program-row-time">{{ item.period_label }}</div>
+                      <div class="program-row-title">{{ item.session_title }}</div>
+                    </article>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+            <a class="btn btn-sm btn-outline-primary mt-3" href="{{ url_for('public.schedule') }}">查看完整日程</a>
+          {% else %}
+            <p class="text-muted mb-0">日程正在整理中。</p>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if section.section_key == 'important_dates' %}
+      <section class="dates-section-home section-reveal">
+        <div class="dates-section-inner">
+          <h2 class="h5 mb-1 text-white">{{ section.title_override or '重要日期' }}</h2>
+          <p class="small mb-4 dates-subtitle">{{ section.subtitle_override or '关注各阶段关键时间节点' }}</p>
+          {% if important_dates_preview %}
+            <div class="timeline-home">
+              {% for item in important_dates_preview %}
+                <div class="timeline-item-home {% if item.is_highlight %}active{% endif %}">
+                  <div class="timeline-dot-home">{{ '📝' if item.phase == '投稿' else ('📋' if item.phase == '报名' else ('✉️' if item.phase == '录用' else '📢')) }}</div>
+                  <div class="timeline-date-home">{{ item.important_date.strftime('%Y.%m.%d') }}</div>
+                  <div class="timeline-label-home">{{ item.title }}</div>
+                </div>
+              {% endfor %}
+            </div>
+            <a class="btn btn-sm btn-outline-light mt-4" href="{{ url_for('public.important_dates') }}">查看完整时间轴</a>
+          {% else %}
+            <p class="text-light-emphasis mb-0">暂无重要日期信息。</p>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if section.section_key == 'topics' %}
+      <section class="card shadow-sm mb-4 section-reveal">
+        <div class="card-body">
+          <h2 class="h5 mb-1">{{ section.title_override or '议题专题' }}</h2>
+          <p class="text-muted small mb-3">{{ section.subtitle_override or '围绕海洋学科前沿方向组织交流' }}</p>
+          {% if topics_preview %}
+            <div class="row g-3">
+              {% for item in topics_preview %}
+                <div class="col-md-6 col-lg-3">
+                  <div class="topic-card h-100 border rounded-3 p-3">
+                    <h3 class="h6 mb-1">{{ item.title }}</h3>
+                    {% if item.subtitle %}<p class="small text-muted mb-2">{{ item.subtitle }}</p>{% endif %}
+                    <p class="small mb-0">{{ item.description[:85] }}{{ '...' if item.description|length > 85 else '' }}</p>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            <a class="btn btn-sm btn-outline-primary mt-3" href="{{ url_for('public.topics') }}">查看全部议题</a>
+          {% else %}
+            <p class="text-muted mb-0">暂无议题信息。</p>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if section.section_key == 'travel_and_faq' %}
+      <section class="card shadow-sm mb-4 section-reveal">
+        <div class="card-body">
+          <h2 class="h5 mb-1">{{ section.title_override or '交通与答疑' }}</h2>
+          <p class="text-muted small mb-3">{{ section.subtitle_override or '获取参会出行、住宿与常见问题指引' }}</p>
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <h3 class="h6">交通与住宿</h3>
+              {% if travel_preview %}
+                <ul class="list-group list-group-flush">
+                  {% for item in travel_preview %}
+                    <li class="list-group-item px-0">
+                      <div class="fw-semibold">{{ item.title }}</div>
+                      <div class="small text-muted">{{ item.category }} · {{ item.content[:60] }}{{ '...' if item.content|length > 60 else '' }}</div>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p class="text-muted mb-0">暂无交通住宿信息。</p>
+              {% endif %}
+              <a class="btn btn-sm btn-outline-primary mt-2" href="{{ url_for('public.travel_stay') }}">查看交通与住宿</a>
+            </div>
+            <div class="col-lg-6">
+              <h3 class="h6">常见问题</h3>
+              {% if faq_preview %}
+                <ul class="list-group list-group-flush">
+                  {% for item in faq_preview %}
+                    <li class="list-group-item px-0">
+                      <div class="fw-semibold">{{ item.question }}</div>
+                      <div class="small text-muted">{{ item.answer[:70] }}{{ '...' if item.answer|length > 70 else '' }}</div>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p class="text-muted mb-0">暂无 FAQ 信息。</p>
+              {% endif %}
+              <a class="btn btn-sm btn-outline-primary mt-2" href="{{ url_for('public.faq') }}">查看全部 FAQ</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% set organizer_section = section_map.get('organizers_strip') %}
+{% if organizer_section and organizer_section.is_enabled %}
+  <section class="organizers-strip section-reveal">
+    <div class="organizers-strip-inner">
+      <p class="organizers-kicker">{{ organizer_section.subtitle_override or 'Organizers & Support' }}</p>
+      <h2 class="organizers-title">{{ organizer_section.title_override or '主办与支持单位' }}</h2>
+      {% if organizer_units %}
+        <div class="organizer-badges">
+          {% for item in organizer_units %}
+            <article class="organizer-badge">
+              {% if item.logo_url %}
+                <span class="badge-logo-wrap">
+                  <img src="{{ item.logo_url }}" alt="{{ item.unit_name }} Logo" loading="lazy">
+                </span>
+              {% else %}
+                <span class="badge-mark">{{ item.short_name or item.unit_name[:4] }}</span>
+              {% endif %}
+              <span class="badge-text-wrap">
+                <span class="badge-text-main">{{ item.unit_name }}</span>
+                <span class="badge-text-sub">{{ item.unit_role }}{% if item.description %} · {{ item.description }}{% endif %}</span>
+              </span>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">组织机构信息正在整理中。</p>
+      {% endif %}
+      <a class="btn btn-sm btn-outline-primary mt-3" href="{{ url_for('public.organizers') }}">查看组织机构详情</a>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    (function () {
+      const containerId = 'heroParticles';
+      const hasContainer = document.getElementById(containerId);
+      if (!hasContainer || typeof window.particlesJS !== 'function') return;
+      window.particlesJS(containerId, {
+        particles: {
+          number: { value: 32, density: { enable: true, value_area: 900 } },
+          color: { value: '#b9ddf3' },
+          shape: { type: 'circle' },
+          opacity: { value: 0.28, random: true },
+          size: { value: 2.6, random: true },
+          line_linked: { enable: true, distance: 145, color: '#8dc4e6', opacity: 0.22, width: 1 },
+          move: { enable: true, speed: 0.9, direction: 'none', random: true, out_mode: 'out' }
+        },
+        interactivity: {
+          detect_on: 'canvas',
+          events: { onhover: { enable: false }, onclick: { enable: false }, resize: true }
+        },
+        retina_detect: true
+      });
+    })();
+
+    (function () {
+      const tabButtons = Array.from(document.querySelectorAll('[data-program-tab]'));
+      const panels = Array.from(document.querySelectorAll('[data-program-panel]'));
+      if (!tabButtons.length || !panels.length) return;
+
+      function activate(dayKey) {
+        tabButtons.forEach((button) => {
+          button.classList.toggle('active', button.dataset.programTab === dayKey);
+        });
+        panels.forEach((panel) => {
+          panel.classList.toggle('active', panel.dataset.programPanel === dayKey);
+        });
+      }
+
+      tabButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          activate(button.dataset.programTab);
+        });
+      });
+    })();
+  </script>
+{% endblock %}

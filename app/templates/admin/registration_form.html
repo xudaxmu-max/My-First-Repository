@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}修改报名信息 - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">修改报名信息（ID: {{ item.id }}）</h1>
+    <form method="post" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-6"><label class="form-label">姓名 *</label><input class="form-control" name="name" value="{{ item.name }}" required></div>
+      <div class="col-md-6">
+        <label class="form-label">性别 *</label>
+        <select class="form-select" name="gender" required>
+          <option {{ 'selected' if item.gender == '男' else '' }}>男</option>
+          <option {{ 'selected' if item.gender == '女' else '' }}>女</option>
+          <option {{ 'selected' if item.gender == '其他' else '' }}>其他</option>
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">学校/单位 *</label><input class="form-control" name="organization" value="{{ item.organization }}" required></div>
+      <div class="col-md-6">
+        <label class="form-label">身份 *</label>
+        <select class="form-select" name="identity" required>
+          <option {{ 'selected' if item.identity == '硕士' else '' }}>硕士</option>
+          <option {{ 'selected' if item.identity == '博士' else '' }}>博士</option>
+          <option {{ 'selected' if item.identity == '教师' else '' }}>教师</option>
+        </select>
+      </div>
+      <div class="col-md-6"><label class="form-label">联系方式 *</label><input class="form-control" name="phone" value="{{ item.phone }}" required></div>
+      <div class="col-md-6"><label class="form-label">邮箱 *</label><input class="form-control" type="email" name="email" value="{{ item.email }}" required></div>
+      <div class="col-md-6">
+        <label class="form-label">是否作报告 *</label>
+        <select class="form-select" name="is_speaker" required>
+          <option {{ 'selected' if item.is_speaker else '' }}>是</option>
+          <option {{ 'selected' if not item.is_speaker else '' }}>否</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">是否投稿 *</label>
+        <select class="form-select" name="is_submitter" required>
+          <option {{ 'selected' if item.is_submitter else '' }}>是</option>
+          <option {{ 'selected' if not item.is_submitter else '' }}>否</option>
+        </select>
+      </div>
+      <div class="col-12"><label class="form-label">备注</label><textarea class="form-control" rows="3" name="remark">{{ item.remark or '' }}</textarea></div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存修改</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.registrations') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}通知公告 - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h4 mb-3">通知公告</h1>
+    {% if announcements %}
+      <div class="announcement-list d-grid gap-3">
+        {% for item in announcements %}
+          {% set tag_class = 'tag-news' %}
+          {% if item.is_top %}
+            {% set tag_class = 'tag-important' %}
+          {% elif '通知' in item.title or '会务' in item.title %}
+            {% set tag_class = 'tag-notice' %}
+          {% endif %}
+          <a class="announce-card text-decoration-none" href="{{ url_for('public.announcement_detail', announcement_id=item.id) }}">
+            <div class="d-flex gap-3 align-items-start">
+              {% set cover_url = announcement_cover_map.get(item.id, '') if announcement_cover_map else '' %}
+              {% if cover_url %}
+                <div class="announcement-cover-wrap">
+                  <img src="{{ cover_url }}" alt="{{ item.title }}" class="announcement-cover-image" loading="lazy">
+                </div>
+              {% endif %}
+              <div class="flex-grow-1">
+                <div class="notice-tag {{ tag_class }} mb-2">{{ '重要通知' if item.is_top else '通知公告' }}</div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <h2 class="h6 mb-1 text-body">{{ '【置顶】' if item.is_top else '' }}{{ item.title }}</h2>
+                  <small class="text-muted">{{ (item.publish_at or item.created_at).strftime('%Y-%m-%d') }}</small>
+                </div>
+                {% set plain_text = item.content|striptags %}
+                <p class="mb-0 text-muted">{{ item.summary or plain_text[:120] ~ ('...' if plain_text|length > 120 else '') }}</p>
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">暂无公告。</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

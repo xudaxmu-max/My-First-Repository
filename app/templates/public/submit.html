@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}投稿上传 - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4 p-md-5">
+    <h1 class="h4 mb-4">投稿上传</h1>
+    <p class="text-muted">支持格式：pdf/doc/docx/ppt/pptx/zip，单文件不超过 20MB。</p>
+
+    <form method="post" enctype="multipart/form-data" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="col-md-6">
+        <label class="form-label">作者姓名 *</label>
+        <input class="form-control" name="author_name" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">所在单位 *</label>
+        <input class="form-control" name="organization" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">联系方式 *</label>
+        <input class="form-control" name="phone" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">邮箱 *</label>
+        <input type="email" class="form-control" name="email" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label">报告题目 *</label>
+        <input class="form-control" name="title" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">研究方向 *</label>
+        <input class="form-control" name="research_direction" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">议题归属（可选）</label>
+        <input class="form-control" name="topic_track" placeholder="例如：海洋生物地球化学循环">
+      </div>
+      <div class="col-12">
+        <label class="form-label">摘要内容 *</label>
+        <textarea class="form-control" rows="6" name="abstract" required></textarea>
+      </div>
+      <div class="col-12">
+        <label class="form-label">附件上传 *</label>
+        <input type="file" class="form-control" name="attachment" required>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">提交投稿</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

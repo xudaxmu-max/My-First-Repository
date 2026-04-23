@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}议题专题 - 海洋论坛官网{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-topics mb-4">
+  <div class="page-hero-content">
+    <p class="hero-eyebrow">Research Tracks</p>
+    <h1 class="hero-title">议题与专题</h1>
+    <p class="hero-subtitle">围绕海洋领域关键科学问题设置专题，促进跨单位、跨学科的高质量学术对话。</p>
+  </div>
+</section>
+
+<section class="card shadow-sm">
+  <div class="card-body p-4 p-md-5">
+    {% if items %}
+      <div class="row g-4">
+        {% for item in items %}
+          <div class="col-md-6">
+            <article class="topic-feature h-100">
+              {% if item.cover_image_url %}
+                <div class="topic-feature-media">
+                  <img src="{{ item.cover_image_url }}" alt="{{ item.title }}" loading="lazy">
+                </div>
+              {% else %}
+                <div class="topic-feature-media topic-feature-media-placeholder">
+                  <span>海洋专题视觉占位</span>
+                </div>
+              {% endif %}
+              <div class="topic-feature-body">
+                <div class="topic-index">专题 {{ loop.index }}</div>
+                <h2 class="h5 mb-1">{{ item.title }}</h2>
+                {% if item.subtitle %}<p class="small text-muted mb-2">{{ item.subtitle }}</p>{% endif %}
+                <p class="mb-0">{{ item.description }}</p>
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">暂无议题信息。</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

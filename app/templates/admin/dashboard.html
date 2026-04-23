@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}后台首页 - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">后台管理中心</h1>
+  <form method="post" action="{{ url_for('admin.logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-outline-danger btn-sm">退出登录</button>
+  </form>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="metric-card"><div class="metric-title">报名总数</div><div class="metric-value">{{ registration_count }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="metric-card"><div class="metric-title">投稿总数</div><div class="metric-value">{{ submission_count }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="metric-card"><div class="metric-title">公告总数</div><div class="metric-value">{{ announcement_count }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="metric-card"><div class="metric-title">日程条目数</div><div class="metric-value">{{ schedule_count }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="metric-card"><div class="metric-title">重要日期数</div><div class="metric-value">{{ important_date_count }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="metric-card"><div class="metric-title">议题专题数</div><div class="metric-value">{{ topic_count }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="metric-card"><div class="metric-title">FAQ 条数</div><div class="metric-value">{{ faq_count }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="metric-card"><div class="metric-title">交通住宿条目</div><div class="metric-value">{{ travel_info_count }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="metric-card"><div class="metric-title">组织机构条目</div><div class="metric-value">{{ organizer_count }}</div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+          <h2 class="h6 mb-0">最新报名</h2>
+          <a href="{{ url_for('admin.registrations') }}">查看全部</a>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for item in latest_registrations %}
+            <li class="list-group-item px-0 d-flex justify-content-between">
+              <span>{{ item.name }}（{{ item.organization }}）</span>
+              <span class="text-muted small">{{ item.created_at.strftime('%m-%d') }}</span>
+            </li>
+          {% else %}
+            <li class="list-group-item px-0 text-muted">暂无数据</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+          <h2 class="h6 mb-0">最新投稿</h2>
+          <a href="{{ url_for('admin.submissions') }}">查看全部</a>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for item in latest_submissions %}
+            <li class="list-group-item px-0 d-flex justify-content-between">
+              <span>{{ item.author_name }}：{{ item.title }}</span>
+              <span class="text-muted small">{{ item.created_at.strftime('%m-%d') }}</span>
+            </li>
+          {% else %}
+            <li class="list-group-item px-0 text-muted">暂无数据</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4 d-flex flex-wrap gap-2">
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.registrations') }}">报名管理</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.submissions') }}">投稿管理</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.manage_announcements') }}">公告管理</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.schedules') }}">日程管理</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.important_dates') }}">重要日期</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.topics') }}">议题专题</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.travel_infos') }}">交通住宿</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.faqs') }}">FAQ 管理</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.organizers') }}">组织机构</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('admin.hero_assets') }}">主视觉素材</a>
+  <a class="btn btn-outline-dark" href="{{ url_for('admin.home_sections') }}">首页模块配置（{{ home_section_count }}）</a>
+</div>
+{% endblock %}

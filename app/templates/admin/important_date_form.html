@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}{{ '编辑重要日期' if item else '新增重要日期' }} - 海洋论坛官网{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h5 mb-3">{{ '编辑重要日期' if item else '新增重要日期' }}</h1>
+    <form method="post" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="col-md-4">
+        <label class="form-label">日期 *</label>
+        <input type="date" class="form-control" name="important_date" value="{{ item.important_date.strftime('%Y-%m-%d') if item else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">阶段标签</label>
+        <input class="form-control" name="phase" value="{{ item.phase if item and item.phase else '' }}" placeholder="征稿/录用/报到等">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">排序权重 *</label>
+        <input type="number" class="form-control" name="sort_order" value="{{ item.sort_order if item else 100 }}" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label">事件标题 *</label>
+        <input class="form-control" name="title" value="{{ item.title if item else '' }}" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label">补充说明</label>
+        <textarea class="form-control" name="description" rows="4">{{ item.description if item and item.description else '' }}</textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">是否高亮</label>
+        {% set highlight = item.is_highlight if item else False %}
+        <select class="form-select" name="is_highlight">
+          <option value="no" {{ 'selected' if not highlight else '' }}>否</option>
+          <option value="yes" {{ 'selected' if highlight else '' }}>是</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">前台可见</label>
+        {% set visible = item.is_visible if item else True %}
+        <select class="form-select" name="is_visible">
+          <option value="yes" {{ 'selected' if visible else '' }}>是</option>
+          <option value="no" {{ 'selected' if not visible else '' }}>否</option>
+        </select>
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button class="btn btn-primary">保存</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.important_dates') }}">返回列表</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
